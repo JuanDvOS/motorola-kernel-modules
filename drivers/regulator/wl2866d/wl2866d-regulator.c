@@ -352,18 +352,15 @@ static int wl2866d_i2c_probe(struct i2c_client *client,
 	return ret;
 }
 
-static int wl2866d_i2c_remove(struct i2c_client *client)
+static void wl2866d_i2c_remove(struct i2c_client *client)
 {
 	struct wl2866d *chip = i2c_get_clientdata(client);
 	struct gpio_desc *desc;
-	int ret = 0;
 
 	if (chip->chip_cs_pin > 0) {
 		desc = gpio_to_desc(chip->chip_cs_pin);
-		ret = gpiod_direction_output_raw(desc, GPIOF_INIT_LOW);
+		gpiod_direction_output_raw(desc, GPIOF_INIT_LOW);
 	}
-
-	return ret;
 }
 
 static void wl2866d_i2c_shutdown(struct i2c_client *client)
